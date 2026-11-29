@@ -1,6 +1,338 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
+   <!-- =====================================
+       EPITECHGH PWA INSTALLATION SYSTEM
+  ===================================== -->
+
+  <script>
+
+    (function() {
+
+      'use strict';
+
+      let deferredInstallPrompt = null;
+
+      const installBtn =
+        document.getElementById('installAppBtn');
+
+      const instructionBox =
+        document.getElementById('installInstructions');
+
+      const instructionText =
+        document.getElementById('installInstructionText');
+
+      if (!installBtn || !instructionBox || !instructionText) {
+        return;
+      }
+
+      // =====================================
+      // DEVICE DETECTION
+      // =====================================
+
+      function isIOS() {
+
+        return /iPhone|iPad|iPod/i.test(navigator.userAgent) ||
+          (navigator.platform === 'MacIntel' &&
+           navigator.maxTouchPoints > 1);
+
+      }
+
+      function isAndroid() {
+
+        return /Android/i.test(navigator.userAgent);
+
+      }
+
+      function isInstalled() {
+
+        return window.matchMedia(
+          '(display-mode: standalone)'
+        ).matches || window.navigator.standalone === true;
+
+      }
+
+      // =====================================
+      // CHECK INSTALLATION STATUS
+      // =====================================
+
+      function checkInstallation() {
+
+        if (isInstalled()) {
+
+          installBtn.style.display = 'none';
+
+          return;
+
+        }
+
+        if (isIOS() || isAndroid()) {
+
+          installBtn.style.display = 'flex';
+
+        } else {
+
+          installBtn.style.display = 'none';
+
+        }
+
+      }
+
+      checkInstallation();
+
+      // =====================================
+      // ANDROID INSTALL PROMPT
+      // =====================================
+
+      window.addEventListener(
+        'beforeinstallprompt',
+        function(event) {
+
+          event.preventDefault();
+
+          deferredInstallPrompt = event;
+
+          checkInstallation();
+
+        }
+      );
+
+      // =====================================
+      // INSTALL BUTTON CLICK
+      // =====================================
+
+      installBtn.addEventListener(
+        'click',
+        async function() {
+
+          if (isInstalled()) {
+
+            installBtn.style.display = 'none';
+
+            return;
+
+          }
+
+          // =================================
+          // IPHONE INSTALLATION
+          // =================================
+
+          if (isIOS()) {
+
+            instructionText.innerHTML = `
+
+              To install EpitechGh on your iPhone:
+
+              <br><br>
+
+              <strong>1.</strong>
+              Open this website in Safari.
+
+              <br><br>
+
+              <strong>2.</strong>
+              Tap the Share icon
+              <i class="fas fa-share-square"></i>
+              at the bottom of Safari.
+
+              <br><br>
+
+              <strong>3.</strong>
+              Select
+              <strong>Add to Home Screen</strong>.
+
+              <br><br>
+
+              <strong>4.</strong>
+              If available, enable
+              <strong>Open as Web App</strong>.
+
+              <br><br>
+
+              <strong>5.</strong>
+              Tap Add to complete installation.
+
+            `;
+
+            instructionBox.classList.add('show');
+
+            return;
+
+          }
+
+          // =================================
+          // ANDROID NATIVE INSTALLATION
+          // =================================
+
+          if (isAndroid() && deferredInstallPrompt) {
+
+            const promptEvent = deferredInstallPrompt;
+
+            deferredInstallPrompt = null;
+
+            try {
+
+              await promptEvent.prompt();
+
+              const result = await promptEvent.userChoice;
+
+              if (result.outcome === 'accepted') {
+
+                installBtn.style.display = 'none';
+
+              }
+
+            } catch(error) {
+
+              console.error(
+                'EpitechGh installation error:',
+                error
+              );
+
+              showAndroidInstructions();
+
+            }
+
+            return;
+
+          }
+
+          // =================================
+          // ANDROID MANUAL INSTALLATION
+          // =================================
+
+          if (isAndroid()) {
+
+            showAndroidInstructions();
+
+          }
+
+        }
+      );
+
+      // =====================================
+      // ANDROID FALLBACK INSTRUCTIONS
+      // =====================================
+
+      function showAndroidInstructions() {
+
+        instructionText.innerHTML = `
+
+          To install EpitechGh on your Android phone:
+
+          <br><br>
+
+          <strong>1.</strong>
+          Open this website using Google Chrome.
+
+          <br><br>
+
+          <strong>2.</strong>
+          Tap the three-dot menu at the top-right corner.
+
+          <br><br>
+
+          <strong>3.</strong>
+          Select <strong>Install app</strong>
+          or <strong>Add to Home Screen</strong>.
+
+          <br><br>
+
+          <strong>4.</strong>
+          Follow the instructions to complete installation.
+
+        `;
+
+        instructionBox.classList.add('show');
+
+      }
+
+      // =====================================
+      // CLOSE INSTALLATION INSTRUCTIONS
+      // =====================================
+
+      window.closeInstallInstructions = function() {
+
+        instructionBox.classList.remove('show');
+
+      };
+
+      // Close when tapping outside the modal
+      instructionBox.addEventListener('click', function(event) {
+
+        if (event.target === instructionBox) {
+
+          window.closeInstallInstructions();
+
+        }
+
+      });
+
+      // =====================================
+      // SUCCESSFUL INSTALLATION
+      // =====================================
+
+      window.addEventListener('appinstalled', function() {
+
+        installBtn.style.display = 'none';
+
+        deferredInstallPrompt = null;
+
+      });
+
+      // =====================================
+      // DISPLAY MODE CHANGES
+      // =====================================
+
+      const displayMode =
+        window.matchMedia('(display-mode: standalone)');
+
+      if (displayMode.addEventListener) {
+
+        displayMode.addEventListener('change', checkInstallation);
+
+      }
+
+      window.addEventListener('pageshow', checkInstallation);
+
+      // =====================================
+      // REGISTER SERVICE WORKER
+      // =====================================
+
+      if ('serviceWorker' in navigator) {
+
+        window.addEventListener('load', function() {
+
+          navigator.serviceWorker.register(
+            '/service-worker.js',
+            { scope: '/' }
+          )
+
+          .then(function(registration) {
+
+            console.log(
+              'EpitechGh Service Worker registered:',
+              registration.scope
+            );
+
+          })
+
+          .catch(function(error) {
+
+            console.error(
+              'EpitechGh Service Worker registration failed:',
+              error
+            );
+
+          });
+
+        });
+
+      }
+
+    })();
+
+  </script>
   <script src="/pwa-manifest.js"></script>
   <meta charset="utf-8">
   <title>Buy me a coffee – Support My Work</title>
