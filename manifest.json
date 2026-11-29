@@ -1,9 +1,9 @@
 {
-  "id": "/",
+  "id": "/tutumethodist.html",
   "name": "EpitechGh School Management System",
   "short_name": "EpitechGh",
   "description": "EpitechGh School Management System",
-  "start_url": "/",
+  "start_url": "/tutumethodist.html",
   "scope": "/",
   "display": "standalone",
   "orientation": "any",
@@ -11,12 +11,6 @@
   "theme_color": "#0a1628",
   "prefer_related_applications": false,
   "icons": [
-    {
-      "src": "/icons/icon-180.png",
-      "sizes": "180x180",
-      "type": "image/png",
-      "purpose": "any"
-    },
     {
       "src": "/icons/icon-192.png",
       "sizes": "192x192",
