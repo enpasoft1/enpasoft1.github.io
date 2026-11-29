@@ -5,7 +5,7 @@
   const manifest = {
     id: currentPage,
     name: "EpitechGh School Management System",
-    short_name: "EduCare 360",
+    short_name: "EduCare-360",
     description: "EpitechGh School Management System",
     start_url: currentPage,
     scope: "/",
