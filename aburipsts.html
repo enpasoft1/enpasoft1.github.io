@@ -22,13 +22,16 @@
 <head>
   <meta charset="utf-8">
   <title>SMS · EpitechGh</title>
-<link rel="manifest" href="/manifest.json">
+<link id="dynamicManifest" rel="manifest">
 
 <meta name="theme-color" content="#0a1628">
-
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="EpitechGh">
+
+<link rel="apple-touch-icon" href="/icons/icon-180.png">
+
+
 
 <link rel="apple-touch-icon" href="/icons/icon-180.png">
   <meta name="viewport"
@@ -1027,6 +1030,59 @@
     })();
 
   </script>
+<script>
+(function () {
+  const currentPage = window.location.pathname;
 
+  const manifest = {
+    id: currentPage,
+    name: "EpitechGh School Management System",
+    short_name: "EpitechGh",
+    description: "EpitechGh School Management System",
+    start_url: currentPage + window.location.search,
+    scope: "/",
+    display: "standalone",
+    orientation: "any",
+    background_color: "#0a1628",
+    theme_color: "#0a1628",
+    prefer_related_applications: false,
+    icons: [
+      {
+        src: "/icons/icon-180.png",
+        sizes: "180x180",
+        type: "image/png",
+        purpose: "any"
+      },
+      {
+        src: "/icons/icon-192.png",
+        sizes: "192x192",
+        type: "image/png",
+        purpose: "any"
+      },
+      {
+        src: "/icons/icon-512.png",
+        sizes: "512x512",
+        type: "image/png",
+        purpose: "any"
+      },
+      {
+        src: "/icons/icon-512-maskable.png",
+        sizes: "512x512",
+        type: "image/png",
+        purpose: "maskable"
+      }
+    ]
+  };
+
+  const blob = new Blob(
+    [JSON.stringify(manifest)],
+    { type: "application/manifest+json" }
+  );
+
+  const manifestURL = URL.createObjectURL(blob);
+
+  document.getElementById("dynamicManifest").href = manifestURL;
+})();
+</script>
 </body>
 </html>
