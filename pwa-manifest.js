@@ -1,4 +1,4 @@
-<script>
+
 (function() {
   const currentPage = window.location.pathname;
 
@@ -49,4 +49,3 @@
 
   document.head.appendChild(manifestLink);
 })();
-</script>
