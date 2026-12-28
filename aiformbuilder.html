@@ -14,3 +14,204 @@
 <iframe src="https://script.google.com/macros/s/AKfycbxU9Nvk1I86H1waXdDME5mfzpMnEiHiQ7Dtq2-gawpn27U3sAsxQPftyCjpgtMzA7IUUQ/exec" style="width: 100%; height: 100%;border: none;"></iframe>
 </body>
 </html>
+
+
+
+<!DOCTYPE html>
+<html lang="en">
+ <head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+  <meta name="theme-color" content="#083d47">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <title>WB MNCH Triangulation Portal &amp; Health Worker Handbook</title>
+  
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml;utf8,&lt;svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'&gt;&lt;defs&gt;&lt;linearGradient id='lg' x1='0' y1='0' x2='1' y2='1'&gt;&lt;stop offset='0' stop-color='%230f766e'/&gt;&lt;stop offset='1' stop-color='%230a4d68'/&gt;&lt;/linearGradient&gt;&lt;/defs&gt;&lt;circle cx='256' cy='256' r='248' fill='url(%23lg)'/&gt;&lt;circle cx='256' cy='256' r='222' fill='none' stroke='%23fbbf24' stroke-width='8'/&gt;&lt;path d='M256 390 C140 315 110 250 142 196 C174 142 238 152 256 198 C274 152 338 142 370 196 C402 250 372 315 256 390 Z' fill='%23ffffff'/&gt;&lt;rect x='240' y='205' width='32' height='110' rx='6' fill='%2316a34a'/&gt;&lt;rect x='201' y='244' width='110' height='32' rx='6' fill='%2316a34a'/&gt;&lt;text x='256' y='132' text-anchor='middle' font-family='Arial,sans-serif' font-size='46' font-weight='700' fill='%23ffffff'&gt;WB MNCH&lt;/text&gt;&lt;text x='256' y='448' text-anchor='middle' font-family='Arial,sans-serif' font-size='27' font-weight='700' fill='%23fbbf24' letter-spacing='2'&gt;TRIANGULATION&lt;/text&gt;&lt;/svg&gt;">
+
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html, body {
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      background: #083d47;
+      font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+    }
+
+    #loading {
+      position: fixed;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      background: linear-gradient(135deg, #083d47 0%, #0b5563 50%, #0f766e 100%);
+      z-index: 100;
+      gap: 12px;
+      padding: 24px;
+      text-align: center;
+      color: #ffffff;
+      transition: opacity 0.25s ease, visibility 0.25s ease;
+    }
+
+    #loading.hidden {
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+    }
+
+    .load-logo-wrap {
+      width: 78px;
+      height: 78px;
+      border-radius: 50%;
+      background: #ffffff;
+      padding: 3px;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35), 0 0 0 3px rgba(251, 191, 36, 0.4);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 6px;
+    }
+
+    .load-logo-wrap svg {
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+
+    .dept-tag {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: rgba(255, 255, 255, 0.75);
+    }
+
+    .load-title {
+      font-size: 1.15rem;
+      font-weight: 700;
+      color: #ffffff;
+      line-height: 1.35;
+      max-width: 460px;
+    }
+
+    .load-sub {
+      font-size: 12.5px;
+      color: rgba(255, 255, 255, 0.85);
+      max-width: 420px;
+      line-height: 1.4;
+    }
+
+    .progress-track {
+      width: 200px;
+      height: 4px;
+      background: rgba(255, 255, 255, 0.2);
+      border-radius: 99px;
+      overflow: hidden;
+      margin-top: 10px;
+    }
+
+    .progress-bar {
+      height: 100%;
+      width: 35%;
+      background: linear-gradient(90deg, #fbbf24, #2dd4bf);
+      border-radius: 99px;
+      animation: indeterminate 1.5s infinite ease-in-out;
+    }
+
+    @keyframes indeterminate {
+      0% { transform: translateX(-100%); width: 30%; }
+      50% { width: 60%; }
+      100% { transform: translateX(250%); width: 30%; }
+    }
+
+    .direct-link {
+      margin-top: 15px;
+      font-size: 12px;
+      color: #fbbf24;
+      text-decoration: underline;
+      cursor: pointer;
+      opacity: 0.85;
+    }
+    .direct-link:hover { opacity: 1; }
+
+    iframe {
+      position: fixed;
+      top: 0; left: 0;
+      width: 100%;
+      height: 100%;
+      height: 100dvh;
+      border: none;
+      display: block;
+      z-index: 1;
+      background: #0b1220;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Loading Splash Screen -->
+  <div id="loading" class="hidden">
+    <div class="load-logo-wrap">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+        <defs>
+          <linearGradient id="emblemGrad" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0" stop-color="#0f766e"></stop>
+            <stop offset="1" stop-color="#0a4d68"></stop>
+          </linearGradient>
+        </defs>
+        <circle cx="256" cy="256" r="248" fill="url(#emblemGrad)"></circle>
+        <circle cx="256" cy="256" r="222" fill="none" stroke="#fbbf24" stroke-width="8"></circle>
+        <path d="M256 390 C140 315 110 250 142 196 C174 142 238 152 256 198 C274 152 338 142 370 196 C402 250 372 315 256 390 Z" fill="#ffffff"></path>
+        <rect x="240" y="205" width="32" height="110" rx="6" fill="#16a34a"></rect>
+        <rect x="201" y="244" width="110" height="32" rx="6" fill="#16a34a"></rect>
+        <text x="256" y="132" text-anchor="middle" font-family="Arial,sans-serif" font-size="46" font-weight="700" fill="#ffffff">WB MNCH</text>
+        <text x="256" y="448" text-anchor="middle" font-family="Arial,sans-serif" font-size="27" font-weight="700" fill="#fbbf24" letter-spacing="2">TRIANGULATION</text>
+      </svg>
+    </div>
+
+    <div class="dept-tag">Health &amp; Family Welfare · West Bengal</div>
+    <h1 class="load-title">WB MNCH Triangulation Portal</h1>
+    <p class="load-sub">Maternal, Newborn &amp; Child Health · Immunization · Nursing Quality</p>
+
+    <div class="progress-track">
+      <div class="progress-bar"></div>
+    </div>
+
+    <!-- Direct access fallback if an ad-blocker blocks the frame -->
+    <a id="directLink" class="direct-link" target="_blank" rel="noopener" href="https://script.google.com/macros/s/AKfycbxU9Nvk1I86H1waXdDME5mfzpMnEiHiQ7Dtq2-gawpn27U3sAsxQPftyCjpgtMzA7IUUQ/exec">Opening application... Click here if not loading</a>
+  </div>
+
+  <!-- 
+    MAKE SURE THE src ATTRIBUTE CONTAINS YOUR LATEST WEB APP URL!
+    Get it from: Apps Script -> Deploy -> Manage deployments -> Web app URL
+  -->
+  <iframe id="appFrame" src="https://script.google.com/macros/s/AKfycbxU9Nvk1I86H1waXdDME5mfzpMnEiHiQ7Dtq2-gawpn27U3sAsxQPftyCjpgtMzA7IUUQ/exec" allow="geolocation; camera; microphone" allowfullscreen="" title="WB MNCH Portal" onload="frameReady()">
+  </iframe>
+
+  <script>
+    const loading = document.getElementById('loading');
+    const frame   = document.getElementById('appFrame');
+    const direct  = document.getElementById('directLink');
+
+    // Set fallback link to match current iframe source
+    direct.href = frame.src;
+
+    // Called instantly when Google Apps Script completes rendering
+    function frameReady() {
+      // Hide the loader immediately
+      loading.classList.add('hidden');
+    }
+
+    // Failsafe: Hide splash after 6 seconds even on slow 3G connections
+    setTimeout(() => {
+      loading.classList.add('hidden');
+    }, 6000);
+  </script>
+
+
+</body>
+</html>
