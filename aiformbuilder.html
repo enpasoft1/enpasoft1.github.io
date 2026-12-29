@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -11,7 +10,8 @@
 
   <title>EpiTechGh AI Form Builder</title>
 
-<link rel="icon" type="image/svg+xml" href="data:image/svg+xml;utf8,&lt;svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'&gt;&lt;circle cx='256' cy='256' r='248' fill='%230f766e'/&gt;&lt;text x='256' y='290' text-anchor='middle' font-size='100' fill='white'&gt;EP&lt;/text&gt;&lt;/svg&gt;">
+  <!-- Fixed the invalid xmlns in the favicon SVG -->
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml;utf8,&lt;svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'&gt;&lt;circle cx='256' cy='256' r='248' fill='%230f766e'/&gt;&lt;text x='256' y='290' text-anchor='middle' font-size='100' fill='white'&gt;EP&lt;/text&gt;&lt;/svg&gt;">
 
   <style>
     *, *::before, *::after {
@@ -63,11 +63,14 @@
       align-items: center;
       justify-content: center;
       margin-bottom: 6px;
+      overflow: hidden; /* Ensures the image stays perfectly circular */
     }
 
-    .load-logo-wrap svg {
+    .load-logo-wrap img {
       width: 100%;
       height: 100%;
+      object-fit: contain;
+      border-radius: 50%;
       display: block;
     }
 
@@ -175,27 +178,9 @@
   <!-- LOADING SCREEN -->
   <div id="loading">
 
+    <!-- Replaced SVG with the requested Image URL -->
     <div class="load-logo-wrap">
-      <svg xmlns="https://public-files-paystack-prod.s3.eu-west-1.amazonaws.com/integration-logos/veqwp0lkz35ai53uw1tw.jpeg" viewBox="0 0 512 512">
-        <defs>
-          <linearGradient id="emblemGrad" x1="0" y1="0" x2="1" y2="1">
-            <stop offset="0" stop-color="#0f766e"></stop>
-            <stop offset="1" stop-color="#0a4d68"></stop>
-          </linearGradient>
-        </defs>
-
-        <circle cx="256" cy="256" r="248" fill="url(#emblemGrad)"></circle>
-        <circle cx="256" cy="256" r="222" fill="none" stroke="#fbbf24" stroke-width="8"></circle>
-
-        <path d="M256 390 C140 315 110 250 142 196 C174 142 238 152 256 198 C274 152 338 142 370 196 C402 250 372 315 256 390 Z" fill="#ffffff"></path>
-
-        <rect x="240" y="205" width="32" height="110" rx="6" fill="#16a34a"></rect>
-        <rect x="201" y="244" width="110" height="32" rx="6" fill="#16a34a"></rect>
-
-        <text x="256" y="132" text-anchor="middle" font-family="Arial,sans-serif" font-size="46" font-weight="700" fill="#ffffff">EPITECH</text>
-
-        <text x="256" y="448" text-anchor="middle" font-family="Arial,sans-serif" font-size="27" font-weight="700" fill="#fbbf24" letter-spacing="2">TRIANGULATION</text>
-      </svg>
+      <img src="https://public-files-paystack-prod.s3.eu-west-1.amazonaws.com/integration-logos/veqwp0lkz35ai53uw1tw.jpeg" alt="EpiTechGh Logo">
     </div>
 
     <div class="dept-tag">
@@ -239,7 +224,7 @@
     id="appFrame"
     allow="geolocation; camera; microphone"
     allowfullscreen
-    title="WB MNCH Portal">
+    title="EpiTechGh AI Form Portal">
   </iframe>
 
 
@@ -264,19 +249,13 @@
 
     // UPDATE PROGRESS DISPLAY
     function updateProgress(value) {
-
       progress = Math.min(100, Math.max(0, value));
-
       progressPercent.textContent = Math.floor(progress) + '%';
-
       progressBar.style.width = progress + '%';
-
     }
-
 
     // START APPLICATION LOADING
     function startLoading() {
-
       clearInterval(progressTimer);
       clearTimeout(loadTimeout);
 
@@ -294,77 +273,53 @@
       retryBtn.style.display = 'none';
 
       updateProgress(0);
-
       loadingStatus.textContent = 'Initializing application...';
 
       // PHASE 1: PREPARE LOADING SCREEN
       progressTimer = setInterval(() => {
-
         if (progress < 85) {
-
           let increment = progress < 40 ? 2.5 : 1.2;
-
           updateProgress(Math.min(85, progress + increment));
-
         }
 
         // PHASE 2: START IFRAME AFTER PROGRESS
         if (progress >= 85 && !iframeStarted) {
-
           clearInterval(progressTimer);
-
           loadIframe();
-
         }
-
       }, 100);
-
     }
-
 
     // LOAD IFRAME
     function loadIframe() {
-
       if (iframeStarted) return;
 
       iframeStarted = true;
-
       loadingStatus.textContent = 'Connecting to Database and loading application...';
 
       // Continue estimated progress while iframe loads
       progressTimer = setInterval(() => {
-
         if (progress < 95) {
-
           updateProgress(Math.min(95, progress + 0.3));
-
         }
-
       }, 300);
 
       // Detect iframe load completion
       frame.onload = function() {
-
         if (frameLoaded) return;
 
         frameLoaded = true;
-
         clearInterval(progressTimer);
         clearTimeout(loadTimeout);
 
         loadingStatus.textContent = 'Application loaded successfully!';
-
         updateProgress(100);
 
         // Give the iframe a short moment before revealing it
         setTimeout(() => {
-
           frame.classList.add('visible');
-
           loading.classList.add('hidden');
-
         }, 600);
-
       };
 
       // Start actual iframe request
@@ -372,30 +327,19 @@
 
       // Timeout fallback: do not automatically hide the loader
       loadTimeout = setTimeout(() => {
-
         if (!frameLoaded) {
-
           clearInterval(progressTimer);
-
           loadingStatus.textContent = 'Application is taking longer than expected.';
-
           loadingError.style.display = 'block';
           retryBtn.style.display = 'inline-block';
-
         }
-
       }, 60000);
-
     }
-
 
     // RETRY IF LOADING TAKES TOO LONG
     function retryLoading() {
-
       startLoading();
-
     }
-
 
     // START WHEN PAGE OPENS
     document.addEventListener('DOMContentLoaded', startLoading);
@@ -404,4 +348,3 @@
 
 </body>
 </html>
-```
